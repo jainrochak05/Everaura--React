@@ -1,0 +1,9 @@
+Flask
+flask-cors
+flask-pymongo
+python-dotenv
+cloudinary
+pymongo
+gunicorn
+Flask-JWT-Extended
+razorpay

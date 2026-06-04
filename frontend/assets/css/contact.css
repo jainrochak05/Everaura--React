@@ -1,0 +1,241 @@
+/* === Everaura Contact Page Redesign === */
+
+/* --- Universal Box Sizing --- */
+/* This is a best practice to prevent padding/border from breaking layouts */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* --- Page Header --- */
+.contact-header {
+    height: 40vh;
+    min-height: 300px;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1596700202183-a4c132832863?q=80&w=2070') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-header .section-title {
+    margin: 0;
+    color: var(--text-color);
+}
+
+/* --- Main Contact Section Layout --- */
+.contact-section {
+    display: grid;
+    /* Two equal columns with a gap */
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    padding: 6rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: start; /* Align items to the top */
+}
+
+/* --- Styling for Both Cards --- */
+.contact-form-container,
+.contact-info-container {
+    background: var(--card-bg-color);
+    padding: 2.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.contact-form-container h2,
+.contact-info-container h2 {
+    font-size: 2.5rem;
+    margin-top: 0;
+    margin-bottom: 2rem;
+    color: var(--accent-color);
+}
+
+/* --- Form Specific Styles --- */
+.contact-form-container .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.contact-form-container label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.contact-form-container input,
+.contact-form-container textarea {
+    width: 100%;
+    padding: 14px;
+    background-color: #2a2a2a;
+    border: 1px solid #444;
+    color: var(--text-color);
+    border-radius: 8px;
+    font-family: var(--primary-font);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.contact-form-container input:focus,
+.contact-form-container textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px rgba(243, 239, 224, 0.1);
+}
+
+.contact-form-container textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-form-container .cta-button {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 14px;
+    border-radius: 8px;
+}
+
+/* --- Contact Info Specific Styles --- */
+.contact-info-container p {
+    color: #ccc;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.contact-item a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    word-break: break-all; /* Prevents long emails from overflowing */
+}
+
+.contact-item a:hover {
+    color: var(--accent-color);
+}
+
+.contact-item i {
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    width: 20px; /* Aligns icons neatly */
+    text-align: center;
+}
+
+.contact-social {
+    display: flex;
+    gap: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 2rem;
+}
+
+.contact-social a {
+    color: #aaa;
+    font-size: 1.5rem;
+    transition: color 0.3s ease;
+}
+
+.contact-social a:hover {
+    color: var(--accent-color);
+}
+
+
+/* === MOBILE RESPONSIVE DESIGN === */
+
+/* For Tablets (up to 992px) */
+@media (max-width: 992px) {
+    .contact-section {
+        /* Switch to a single column */
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+}
+
+/* For Mobile Phones (up to 768px) */
+@media (max-width: 768px) {
+    .contact-header {
+        height: 30vh;
+        min-height: 250px;
+    }
+    
+    .contact-section {
+        /* Reduce padding for smaller screens */
+        padding: 3rem 1.5rem;
+    }
+    
+    .contact-form-container h2,
+    .contact-info-container h2 {
+        font-size: 2rem;
+    }
+    
+    .contact-form-container,
+    .contact-info-container {
+        /* Reduce padding inside the cards */
+        padding: 1.5rem;
+    }
+}
+@media (max-width: 768px) {
+    .main-nav {
+      justify-content: space-between;
+    }
+  
+    .nav-links {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 70%;
+      height: 100vh;
+      background: var(--background-color);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transform: translateX(-100%);
+      transition: transform 0.4s ease-in-out;
+      z-index: 1002;
+    }
+  
+    .nav-links.active {
+      transform: translateX(0);
+    }
+  
+    .mobile-nav-toggle {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      z-index: 1003;
+    }
+  
+    .mobile-nav-toggle span {
+      display: block;
+      width: 25px;
+      height: 2px;
+      margin: 4px 0;
+      background: var(--text-color);
+      transition: all 0.3s ease;
+    }
+  
+    .mobile-nav-toggle.active span:first-child {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+  
+    .mobile-nav-toggle.active span:last-child {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+  }

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Everaura</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-body">
+
+    <header class="dashboard-header">
+        <a href="index.html" class="logo"></a>
+        <div class="dashboard-header-title">Everaura Dashboard</div>
+        <button class="admin-logout-btn" onclick="logout()">Logout <i class="fa-solid fa-right-from-bracket"></i></button>
+    </header>
+    
+    <nav class="dashboard-nav">
+        <div class="nav-container">
+          <div class="nav-toggle" onclick="toggleNavMenu()">
+            <i class="fa-solid fa-bars"></i>
+          </div>
+          <ul class="nav-links" id="navMenu">
+            <li><a href="#orders-section"><i class="fa-solid fa-receipt"></i> Orders</a></li> <li><a href="#products-section"><i class="fa-solid fa-box"></i> Products</a></li>
+            <li><a href="#testimonials-section"><i class="fa-solid fa-comment-dots"></i> Testimonials</a></li>
+            <li><a href="#coupons-section"><i class="fa-solid fa-ticket"></i> Coupons</a></li>
+          </ul>
+        </div>
+    </nav>
+    
+    <main class="dashboard-main">
+
+        <section id="orders-section" class="dashboard-section">
+            <div class="dashboard-actions">
+                <h1>Order Management</h1>
+            </div>
+            <div class="management-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th>Tracking</th>
+                        </tr>
+                    </thead>
+                    <tbody id="order-table-body">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="products-section" class="dashboard-section">
+            <div class="dashboard-actions">
+                <h1>Product Management</h1>
+                <button class="admin-button" onclick="showAddProductModal()"><i class="fa-solid fa-plus"></i> Add New Product</button>
+            </div>
+            <div class="management-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>RSN</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Category</th>
+                            <th>Gender</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Trending</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="product-table-body">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="testimonials-section" class="dashboard-section">
+            <div class="dashboard-actions">
+                <h1>Testimonial Management</h1>
+            </div>
+            <div class="management-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Summary</th>
+                            <th>Full Review</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="all-testimonials-body">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="coupons-section" class="dashboard-section">
+            <div class="dashboard-actions">
+                <h1>Coupon Management</h1>
+            </div>
+            <div class="coupon-management-container">
+                <div class="coupon-form-box">
+                    <h3>Create New Coupon</h3>
+                    <form id="coupon-form">
+                        <div class="form-group">
+                            <label for="coupon-code">Coupon Code</label>
+                            <input type="text" id="coupon-code" placeholder="e.g., SAVE10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="coupon-discount">Discount (%)</label>
+                            <input type="number" id="coupon-discount" placeholder="e.g., 10" min="1" max="100" required>
+                        </div>
+                        <button type="submit" class="admin-button">Create Coupon</button>
+                    </form>
+                </div>
+                <div class="coupon-list-box">
+                    <h3>Active Coupons</h3>
+                    <div class="management-table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Discount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="coupon-table-body">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="admin-footer">
+        <div class="footer-text">For further changes and help, contact the site admin:</div>
+        <div class="footer-contacts">
+            <a href="https://www.instagram.com/mediofusion/" target="_blank"><i class="fa-brands fa-instagram"></i> @mediofusion</a>
+            <a href="mailto:mediofusion@gmail.com"><i class="fa-solid fa-envelope"></i> mediofusion@gmail.com</a>
+            <a href="tel:+919821170809"><i class="fa-solid fa-phone"></i> +91 9821170809</a>
+        </div>
+    </footer>
+
+    <div id="product-modal" class="modal-overlay">
+        </div>
+    
+    <script src="assets/js/dashboard.js"></script>
+
+    <script>
+        function toggleNavMenu() {
+          document.getElementById("navMenu").classList.toggle("active");
+        }
+        </script>
+</body>
+</html>
